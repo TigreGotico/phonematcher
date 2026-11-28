@@ -15,7 +15,7 @@ phonematcher takes IPA. This page goes from words to IPA with orthography2ipa, t
 uv pip install phonematcher orthography2ipa
 ```
 
-orthography2ipa is used only in these examples. phonematcher does not need it.
+orthography2ipa is used only in these examples. phonematcher has no runtime dependencies.
 
 ## 2. Get IPA
 
