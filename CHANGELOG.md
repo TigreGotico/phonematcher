@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.6a9](https://github.com/TigreGotico/phonematcher/tree/3.1.6a9) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a8...3.1.6a9)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#238](https://github.com/TigreGotico/phonematcher/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.6a8](https://github.com/TigreGotico/phonematcher/tree/3.1.6a8) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a7...3.1.6a8)
