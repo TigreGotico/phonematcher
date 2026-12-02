@@ -24,7 +24,7 @@ def segments(ipa: str) -> List[str]:
     vowels: a diphthong is two segments, a vowel and a non-syllabic vowel, so ``a͡i`` gives ``a``
     and ``i̯``, as ``ai̯`` does. Spaces become a
     ``" "`` segment between words; stress, syllable and phrase-tone marks are dropped. A tone is
-    read as tone letters after its syllable: a tone diacritic or a tone numeral is written as tone
+    read as tone letters after its syllable: a tone diacritic or a superscript tone numeral is written as tone
     letters after the segment that carries it. A tone diacritic on a tone letter adds its
     levels to that tone. A tone diacritic before a tie bar's second symbol, or at the start of a
     word, belongs to the next base symbol. A tie bar with no symbol before it in its word stays on
