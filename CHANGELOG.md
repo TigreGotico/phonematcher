@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.6a10](https://github.com/TigreGotico/phonematcher/tree/3.1.6a10) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a9...3.1.6a10)
+
+**Merged pull requests:**
+
+- docs: shorten the README and move its details into docs [\#240](https://github.com/TigreGotico/phonematcher/pull/240) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.6a9](https://github.com/TigreGotico/phonematcher/tree/3.1.6a9) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a8...3.1.6a9)
@@ -384,11 +392,6 @@
 ## [2.3.10a1](https://github.com/TigreGotico/phonematcher/tree/2.3.10a1) (2026-11-23)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/2.3.9a1...2.3.10a1)
-
-**Merged pull requests:**
-
-- test: assert values instead of structure, share helpers in conftest [\#122](https://github.com/TigreGotico/phonematcher/pull/122) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- perf: cache substitution\_cost, store term segments, merge UPGMA incrementally [\#121](https://github.com/TigreGotico/phonematcher/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.3.9a1](https://github.com/TigreGotico/phonematcher/tree/2.3.9a1) (2026-11-23)
 
