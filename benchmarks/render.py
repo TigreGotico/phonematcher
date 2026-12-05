@@ -247,7 +247,7 @@ def flatten(tree: dict, prefix: str = "") -> Dict[str, float]:
     return flat
 
 
-FOOTER = "[Index](index.md) · Previous: [API reference](api.md)"
+FOOTER = "---\n[← API reference](api.md) · [Home](index.md)"
 
 
 def test_figure(tests: Dict[str, dict]) -> List[str]:

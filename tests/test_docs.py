@@ -116,4 +116,5 @@ def test_a_page_has_an_agent_hint_after_its_title_and_a_footer(page):
     assert [line.split(":")[0] for line in hint] == ["covers", "source", "generated", "verify", "see"]
     for source in hint[1].removeprefix("source: ").split(", "):
         assert list(ROOT.glob(source.split(":")[0])), f"{page.name}: no file {source}"
-    assert page.name == "README.md" or lines[-1].startswith("[Index](index.md)"), lines[-1]
+    footer = "[Index](index.md)" if page.name == "index.md" else "[Home](index.md)"
+    assert page.name == "README.md" or footer in lines[-1], lines[-1]
