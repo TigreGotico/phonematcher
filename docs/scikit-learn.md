@@ -75,4 +75,5 @@ pipeline = make_pipeline(PhoneFeatures(), KMeans(2, n_init=10, random_state=0))
 pipeline.fit_predict(segments).tolist()   # [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1]
 ```
 
-[Index](index.md) · Previous: [Search by sound](search.md) · Next: [Add a segment](add-a-segment.md)
+---
+[← Search by sound](search.md) · [Home](index.md) · [Add a segment →](add-a-segment.md)

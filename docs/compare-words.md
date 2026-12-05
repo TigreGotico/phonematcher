@@ -117,4 +117,5 @@ ipa_distance("ka" * 50, "ke" * 50)                # 14.049
 
 The insertion and deletion cost of 0.5 and the square root of the feature distance for a substitution are the values that a pre-registered test chose. The test is [`benchmarks/prereg-2.md`](https://github.com/TigreGotico/phonematcher/blob/dev/benchmarks/prereg-2.md). Its results are in [Benchmarks](benchmarks.md).
 
-[Index](index.md) · Previous: [Compare two sounds](compare-sounds.md) · Next: [Tones](tones.md)
+---
+[← Compare two sounds](compare-sounds.md) · [Home](index.md) · [Tones →](tones.md)

@@ -92,4 +92,5 @@ Unrecognized phone 'ʞ' (U+029E). A word distance or a search takes strict=True 
 
 [The feature table](features.md) lists all 40 features with their weights and sources. [Compare two words](compare-words.md) uses this distance for whole words.
 
-[Index](index.md) · Previous: [Quickstart](quickstart.md) · Next: [Compare two words](compare-words.md)
+---
+[← Quickstart](quickstart.md) · [Home](index.md) · [Compare two words →](compare-words.md)

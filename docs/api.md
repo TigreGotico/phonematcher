@@ -129,4 +129,5 @@ The clusters of the IPA letters and tied affricates at the merge threshold of `s
 
 The `share` quantile of `substitution_cost` over all pairs of distinct IPA letters and tied affricates, with linear interpolation between the two nearest costs.
 
-[Index](index.md) · Previous: [Design choices and limits](design.md) · Next: [Benchmarks](benchmarks.md)
+---
+[← Design choices and limits](design.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)
