@@ -138,4 +138,5 @@ segments("ma⁰")      # ['m', 'a']
 
 [The feature table](features.md#tone) gives the chart name of each tone diacritic.
 
-[Index](index.md) · Previous: [Compare two words](compare-words.md) · Next: [Search by sound](search.md)
+---
+[← Compare two words](compare-words.md) · [Home](index.md) · [Search by sound →](search.md)

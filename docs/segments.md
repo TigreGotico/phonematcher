@@ -162,4 +162,5 @@ segment_spans("ˈma")     # [(1, 2), (2, 3)]
 segment_spans("a͡i")      # [(0, 3)]
 ```
 
-[Index](index.md) · Previous: [The feature table](features.md) · Next: [Design choices and limits](design.md)
+---
+[← The feature table](features.md) · [Home](index.md) · [Design choices and limits →](design.md)

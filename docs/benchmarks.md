@@ -459,4 +459,5 @@ A cold figure is the first pass over its input from empty caches. A warm figure 
 | segment_per_second | 150739 | 126549 |
 | segment_warm_per_second | 153081 | 6.82811e+06 |
 
-[Index](index.md) · Previous: [API reference](api.md)
+---
+[← API reference](api.md) · [Home](index.md)

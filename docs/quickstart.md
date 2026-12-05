@@ -87,4 +87,5 @@ Each of these pages is a walk-through with real output.
 - [Search by sound](search.md): how the sensitivity changes the results.
 - [Add a segment](add-a-segment.md): a segment that the table does not read.
 
-[Index](index.md) · Next: [Compare two sounds](compare-sounds.md)
+---
+[Home](index.md) · [Compare two sounds →](compare-sounds.md)
