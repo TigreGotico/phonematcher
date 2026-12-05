@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.6a11](https://github.com/TigreGotico/phonematcher/tree/3.1.6a11) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a10...3.1.6a11)
+
+**Merged pull requests:**
+
+- docs: standard page footers in reading order [\#243](https://github.com/TigreGotico/phonematcher/pull/243) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: a tone numeral is a superscript digit; the xfail names an open issue [\#242](https://github.com/TigreGotico/phonematcher/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.6a10](https://github.com/TigreGotico/phonematcher/tree/3.1.6a10) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a9...3.1.6a10)
@@ -328,10 +337,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/2.7.1a1...2.7.1a2)
 
-**Merged pull requests:**
-
-- docs: describe the base rule for marks that the code applies [\#123](https://github.com/TigreGotico/phonematcher/pull/123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [2.7.1a1](https://github.com/TigreGotico/phonematcher/tree/2.7.1a1) (2026-11-24)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/2.7.0a1...2.7.1a1)
@@ -375,11 +380,6 @@
 ## [2.4.0a1](https://github.com/TigreGotico/phonematcher/tree/2.4.0a1) (2026-11-23)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/2.3.10a3...2.4.0a1)
-
-**Merged pull requests:**
-
-- feat: one tie-bar constant, one download helper, one edit-distance DP [\#125](https://github.com/TigreGotico/phonematcher/pull/125) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: state what the library does, keep provenance in the paper [\#124](https://github.com/TigreGotico/phonematcher/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.3.10a3](https://github.com/TigreGotico/phonematcher/tree/2.3.10a3) (2026-11-23)
 
