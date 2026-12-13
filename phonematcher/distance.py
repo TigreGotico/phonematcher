@@ -96,6 +96,7 @@ def _segments(nfd: str, keep_stress: bool = False) -> Tuple[List[str], List[List
     tie_at = -1  # the tie bar that sets join_next
     offglide = -1  # the index in out of the offglide of a tied diphthong, which holds its ◌̯
     level_kind = None  # the notation of the tone letter last written: Chao, left-stem or numeral
+    stress: List[Tuple[int, str, int]] = []  # (index in out, mark, position) of each kept stress mark
 
     def release_pending() -> None:
         """A held mark with no following base belongs to the segment before it, if any."""
@@ -119,11 +120,7 @@ def _segments(nfd: str, keep_stress: bool = False) -> Tuple[List[str], List[List
     for i, raw in enumerate(nfd):
         ch = NUMERALS.get(raw, raw)
         if keep_stress and ch in STRESS_MARKS:
-            release_tone()
-            release_pending()
-            out.append(ch)
-            at.append([i])
-            join_next = False
+            stress.append((len(out), ch, i))  # read as if dropped; put back once the segments are final
             continue
         if ch in SUPRASEGMENTALS or unicodedata.category(ch) == "Cf":
             continue
@@ -226,7 +223,7 @@ def _segments(nfd: str, keep_stress: bool = False) -> Tuple[List[str], List[List
     if out and out[-1] == " ":
         out.pop()
         at.pop()
-    return _carry_tones(out, at)
+    return _carry_tones(out, at, stress)
 
 
 def carry_tones(segs: Sequence[str]) -> List[str]:
@@ -264,15 +261,18 @@ def _tone_carrier(out: List[str], marks: str) -> Optional[int]:
     return None
 
 
-def _carry_tones(segs: List[str], at: List[List[int]]) -> Tuple[List[str], List[List[int]]]:
+def _carry_tones(segs: List[str], at: List[List[int]], stress: Sequence[Tuple[int, str, int]] = ()) -> Tuple[List[str], List[List[int]]]:
     """Move each tone of *segs* onto the segment that carries it, or leave it a segment of its own.
     A tone written right after its segment joins that segment's positions; a tone written after a
     coda is left out of them, so each segment keeps a span of its own. A length or combining mark
     written after the tone goes onto the vowel right before the tone; after a coda, the tone and
-    its mark stay one segment."""
+    its mark stay one segment. Each *stress* mark goes back before the segment at its index in
+    *segs*, or after the vowel that takes that segment, if it is a tone."""
     out: List[str] = []
     out_at: List[List[int]] = []
+    starts: List[int] = []  # the index in out where the output of each segment of segs starts
     for seg, seg_at in zip(segs, at):
+        starts.append(len(out))
         tone, marks = _split_tone_marks(seg)
         j = _tone_carrier(out, marks) if tone else None
         if j is None:
@@ -282,6 +282,10 @@ def _carry_tones(segs: List[str], at: List[List[int]]) -> Tuple[List[str], List[
         out[j] += marks + tone
         if j == len(out) - 1:
             out_at[j] = out_at[j] + seg_at
+    starts.append(len(out))
+    for index, mark, position in reversed(stress):
+        out.insert(starts[min(index, len(segs))], mark)
+        out_at.insert(starts[min(index, len(segs))], [position])
     return out, out_at
 
 
