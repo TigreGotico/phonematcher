@@ -30,12 +30,15 @@ _DATA = json.loads((Path(__file__).parent / "data" / "features.json").read_text(
 #: The tone features, which end every vector.
 TONE_FEATURES: Tuple[str, ...] = tuple(_DATA["tone"]["features"])
 #: Feature names, in vector order.
-FEATURES: Tuple[str, ...] = tuple(_DATA["features"]) + TONE_FEATURES
+FEATURES: Tuple[str, ...] = tuple(_DATA["features"]) + TONE_FEATURES + tuple(_DATA["trailing"]["features"])
 #: PanPhon's weight for each segment feature, then the weight of each tone feature.
-WEIGHTS: Tuple[float, ...] = tuple(_DATA["weights"]) + tuple(_DATA["tone"]["weights"])
-#: The divisor of a feature distance: the weight of the segment features, except [apical]. A tone
-#: adds to the distance of two segments without changing the distance of two segments with no tone.
-_TOTAL_WEIGHT = _DATA["total_weight"]
+WEIGHTS: Tuple[float, ...] = (tuple(_DATA["weights"]) + tuple(_DATA["tone"]["weights"])
+                              + tuple(_DATA["trailing"]["weights"]))
+#: The divisor of a feature distance: the weight of the segment features. A tone, or a feature after
+#: the tone features, adds to the distance of two segments without changing the distance of two
+#: segments that it does not separate.
+_TOTAL_WEIGHT = sum(_DATA["weights"])
+_N_SEGMENT = len(_DATA["weights"])
 NUM_FEATURES = len(FEATURES)
 _INDEX = {name: i for i, name in enumerate(FEATURES)}
 SOURCE: str = _DATA["source"]
@@ -48,7 +51,8 @@ _NO_TONE = (None,) * len(TONE_FEATURES)
 
 #: Segment (NFD) -> feature vector.
 phone_features: Dict[str, Vector] = {
-    seg: tuple(_VALUE[c] for c in vec) + _NO_TONE for seg, vec in _DATA["phones"].items()
+    seg: tuple(_VALUE[c] for c in vec[:_N_SEGMENT]) + _NO_TONE + tuple(_VALUE[c] for c in vec[_N_SEGMENT:])
+    for seg, vec in _DATA["phones"].items()
 }
 
 _DIACRITICS: Dict[Tuple[str, str], dict] = {
@@ -144,7 +148,8 @@ def vectorize_phones(segment: str) -> Vector:
         if vec is None or vec[0] is not True:
             raise _unrecognized(segment, ": a tone is carried by a vowel or a syllabic consonant")
         levels = [LEVELS[letter] for letter in tone]
-        return vec[:-len(TONE_FEATURES)] + (True,) + tuple((p - 3) / 2 for p in _contour(levels))
+        pitches = (True,) + tuple((p - 3) / 2 for p in _contour(levels))
+        return vec[:_N_SEGMENT] + pitches + vec[_N_SEGMENT + len(TONE_FEATURES):]
     seg = unicodedata.normalize("NFD", segment).translate(_COMPOSED_LETTERS)
     # the vertical line above a descender is the syllabic mark; NFD again puts the marks in order
     seg = unicodedata.normalize("NFD", _ABOVE_DESCENDER.sub(lambda m: m.group().replace("\u030d", "\u0329"), seg))

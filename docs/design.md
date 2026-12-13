@@ -57,7 +57,7 @@ PanPhon has two tone columns, `hitone` and `hireg`, and this table does not use 
 
 ### A tone adds to the distance
 
-The feature distance divides by 9.5, the weight of the first 36 segment features, and not by the weight of all 41 ([Distance](features.md#distance)). So a pair of segments with no tone keeps the distance it has with no tone features. On 3,000 word pairs with no tone mark from the training word lists of the cognate task, `ipa_distance` gives the same 3,000 values, bit for bit, as with no tone features.
+The feature distance divides by 9.5, the weight of the 36 segment features, and not by the weight of all 41 ([Distance](features.md#distance)). So a pair of segments with no tone keeps the distance it has with no tone features. On 3,000 word pairs with no tone mark from the training word lists of the cognate task, `ipa_distance` gives the same 3,000 values, bit for bit, as with no tone features.
 
 ### The tone weights
 

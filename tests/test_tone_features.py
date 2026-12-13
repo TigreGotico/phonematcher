@@ -31,15 +31,15 @@ def phoonnx_tone_block(symbol):
 
 
 def test_the_four_tone_features_end_every_vector():
-    assert FEATURES[-4:] == ("tone_is", "tone_start", "tone_mid", "tone_end")
-    assert WEIGHTS[-4:] == (W_IS, W_PITCH, W_PITCH, W_PITCH)
+    assert FEATURES[36:40] == ("tone_is", "tone_start", "tone_mid", "tone_end")
+    assert WEIGHTS[36:40] == (W_IS, W_PITCH, W_PITCH, W_PITCH)
     assert len(vectorize_phones("p")) == len(FEATURES) == 41
-    assert vectorize_phones("p")[-4:] == (None, None, None, None)
+    assert vectorize_phones("p")[36:40] == (None, None, None, None)
 
 
 @pytest.mark.parametrize("letters", ["".join(t) for n in (1, 2, 3) for t in itertools.product("˩˨˧˦˥", repeat=n)])
 def test_the_tone_features_are_the_tone_block_of_phoonnx(letters):
-    assert list(vectorize_phones("a" + letters)[-4:]) == phoonnx_tone_block(letters)
+    assert list(vectorize_phones("a" + letters)[36:40]) == phoonnx_tone_block(letters)
 
 
 @pytest.mark.parametrize("tone, expected", [
@@ -51,11 +51,11 @@ def test_the_tone_features_are_the_tone_block_of_phoonnx(letters):
     ("˨˩˦", (True, -0.5, -1.0, 0.5)),
 ])
 def test_hand_worked_tone_features(tone, expected):
-    assert vectorize_phones("a" + tone)[-4:] == expected
+    assert vectorize_phones("a" + tone)[36:40] == expected
 
 
 def test_the_segment_features_of_a_toned_vowel_are_those_of_the_vowel():
-    assert vectorize_phones("a˥˩")[:-4] == vectorize_phones("a")[:-4]
+    assert vectorize_phones("a˥˩")[:36] == vectorize_phones("a")[:36]
     assert vectorize_phones("â") == vectorize_phones("a˥˩") == vectorize_phones("a⁵¹")
 
 

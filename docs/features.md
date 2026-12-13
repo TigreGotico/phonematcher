@@ -1,13 +1,13 @@
 # The feature table
 <!-- agent-hint
-covers: the feature table: its 37 segment features and 4 tone features, weights, sources, diacritic rules and the distance formula
+covers: the feature table: its 36 segment features, 4 tone features and `apical`, weights, sources, diacritic rules and the distance formula
 source: phonematcher/data/features.json, phonematcher/data/overrides.json, scripts/build_features.py
 generated: no
 verify: pytest --import-mode=importlib tests/test_docs.py -k features.md
 see: add-a-segment.md, compare-sounds.md, api.md
 -->
 
-Each IPA segment has a vector of 37 distinctive features, then four tone features. A value is `True` (+), `False` (−) or `None` (0, the feature does not apply). A tone pitch is a number from −1 to 1. The table is in `phonematcher/data/features.json`. The script `scripts/build_features.py` builds it from PanPhon, the Hayes (2009) feature tables as converted to CSV by Gorman, the IPA vowel chart and a file of cited changes.
+Each IPA segment has a vector of 36 distinctive features, then four tone features and `apical`. A value is `True` (+), `False` (−) or `None` (0, the feature does not apply). A tone pitch is a number from −1 to 1. The table is in `phonematcher/data/features.json`. The script `scripts/build_features.py` builds it from PanPhon, the Hayes (2009) feature tables as converted to CSV by Gorman, the IPA vowel chart and a file of cited changes.
 
 ## The 41 features, in order
 
@@ -44,11 +44,11 @@ Each IPA segment has a vector of 37 distinctive features, then four tone feature
 | 33 | `velarized` | a secondary raising of the tongue body toward the velum: `◌ˠ`; 0 for `◌̴` | 0.125 | the IPA chart names `◌ˠ`, and the feature is this table's |
 | 34 | `labialized` | a secondary rounding of the lips: `◌ʷ`, `◌ᶣ` | 0.125 | the IPA chart names `◌ʷ`, and the feature is this table's |
 | 35 | `pharyngealized` | a secondary constriction in the upper pharynx: `◌ˤ`; 0 for `◌̴` | 0.125 | McCarthy (1994); Hermes et al. (2017) |
-| 36 | `apical` | apical: a constriction of the tongue tip; + for `◌̺`, − for `◌̻`, otherwise 0. It is not in the divisor of the distance | 0.125 | the IPA chart names the marks, and the feature is this table's |
-| 37 | `tone_is` | the segment carries a tone: `True`, or `None` with no tone | 0.25 | the tone block of phoonnx; the weight is chosen on the dev split |
-| 38 | `tone_start` | the pitch at the start of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
-| 39 | `tone_mid` | the pitch at the middle of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
-| 40 | `tone_end` | the pitch at the end of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
+| 36 | `tone_is` | the segment carries a tone: `True`, or `None` with no tone | 0.25 | the tone block of phoonnx; the weight is chosen on the dev split |
+| 37 | `tone_start` | the pitch at the start of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
+| 38 | `tone_mid` | the pitch at the middle of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
+| 39 | `tone_end` | the pitch at the end of the syllable, (Chao level − 3) / 2 | 0.125 | the tone block of phoonnx; the weight is chosen on the dev split |
+| 40 | `apical` | apical: a constriction of the tongue tip; + for `◌̺`, − for `◌̻`, otherwise 0. It follows the tone features and is not in the divisor of the distance | 0.125 | the IPA chart names the marks, and the feature is this table's |
 
 `front` and `back` together give three positions. A front vowel is [+front, −back]. A central vowel is [−front, −back]. A back vowel is [−front, +back].
 
@@ -308,7 +308,7 @@ A diphthong has no vector of its own, so `vectorize_phones` raises `ValueError` 
 | 0 against + or − | half the weight |
 | + against − | the full weight |
 
-A tone pitch counts as its number, so a tone feature adds its weight times half the difference of the two pitches. The total is divided by 9.5, the sum of the weights of the first 36 segment features (`apical` is outside the sum, so a pair that no mark of `apical` separates keeps its distance), and a result above 1 is cut to 1. So a pair with no tone has the distance that the segment features give, and a tone adds to it. A segment that cannot be read is at distance 1 from all other segments.
+A tone pitch counts as its number, so a tone feature adds its weight times half the difference of the two pitches. The total is divided by 9.5, the sum of the weights of the first 36 segment features (`apical` and the tone features are outside the sum, so a pair that `apical` does not separate keeps its distance), and a result above 1 is cut to 1. So a pair with no tone has the distance that the segment features give, and a tone adds to it. A segment that cannot be read is at distance 1 from all other segments.
 
 The weights of features 0 to 21 are PanPhon's. Two chart vowels are always nearer to each other than a vowel is to a stop or a fricative. The weights are not tuned to one language. A variant pair can thus be farther apart than a contrast: `ʁ`/`ʀ` is 0.158 but `ʁ`/`k` is 0.118, because a trill and a fricative differ in manner.
 

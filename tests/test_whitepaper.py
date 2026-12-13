@@ -26,8 +26,8 @@ from phonematcher.distance import GAP_COST  # noqa: E402
 from phonematcher.clustering import _letter_costs  # noqa: E402
 from phonematcher.features import FEATURES, TONE_FEATURES, WEIGHTS  # noqa: E402
 
-#: The divisor of a feature distance: the segment features without [apical].
-TOTAL_WEIGHT = sum(w for f, w in zip(FEATURES[:-len(TONE_FEATURES)], WEIGHTS) if f != "apical")
+#: The divisor of a feature distance: the weights before the tone features.
+TOTAL_WEIGHT = sum(WEIGHTS[:FEATURES.index(TONE_FEATURES[0])])
 
 PAPER = render.WHITEPAPER.read_text(encoding="utf8")
 RESULTS = render.RESULTS
@@ -42,7 +42,6 @@ IDENTIFIERS = {
     "95",                # the 95% interval, and pull request 95
     "192607",            # the Zenodo record, checked below against the cognate test file
     "3.12",              # the Python version of the hash-seed note
-    "36",                # the segment features of the library that the test scored
     "7",                 # rule 7 of the pre-registration
     "21",                # the feature count the PanPhon paper states on p. 3475
 }
@@ -253,7 +252,7 @@ def prose_values():
         f4(cognates["intervals"]["pm-P5"]["estimate"]): "cognates, P5, test",
         f4(cognates["intervals"]["sca"]["estimate"]): "cognates, SCA, test",
         str(len(FEATURES)): "features in the table",
-        str(len(FEATURES) - len(TONE_FEATURES)): "segment features in the table",
+        str(FEATURES.index(TONE_FEATURES[0])): "segment features in the table",
         str(FEATURES.index("velaric") + 1): "PanPhon columns of the table",
         f"{TOTAL_WEIGHT:g}": "total weight of the segment features",
         f"{GAP_COST:g}": "gap cost",

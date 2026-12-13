@@ -46,7 +46,7 @@ Wieling et al. (2011, p. 109) report that none of many segment distances improve
 
 ## 2. The feature table and its sources
 
-A segment is a vector of 41 features. Each value of the first 37 is plus, minus or zero. Zero means that the feature does not apply. The last four give the tone of a vowel, as numbers. The 37th feature, apical, is zero except under the marks for an apical and a laminal articulation, and it stays out of the divisor of the distance.
+A segment is a vector of 41 features. Each value of the first 36 is plus, minus or zero. Zero means that the feature does not apply. The next four give the tone of a vowel, as numbers. The last feature, apical, is zero except under the marks for an apical and a laminal articulation, and it stays out of the divisor of the distance.
 
 The features come from these sources:
 

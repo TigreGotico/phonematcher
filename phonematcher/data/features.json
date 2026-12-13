@@ -36,8 +36,7 @@
 "palatalized",
 "velarized",
 "labialized",
-"pharyngealized",
-"apical"
+"pharyngealized"
 ],
 "weights": [
 1.0,
@@ -75,10 +74,16 @@
 0.125,
 0.125,
 0.125,
-0.125,
 0.125
 ],
-"total_weight": 9.5,
+"trailing": {
+"features": [
+"apical"
+],
+"weights": [
+0.125
+]
+},
 "tone": {
 "features": [
 "tone_is",
