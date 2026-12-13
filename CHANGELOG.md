@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.0a1](https://github.com/TigreGotico/phonematcher/tree/3.3.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.2.0a1...3.3.0a1)
+
+**Merged pull requests:**
+
+- feat: tell an apical from a laminal articulation with an apical feature [\#247](https://github.com/TigreGotico/phonematcher/pull/247) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.2.0a1](https://github.com/TigreGotico/phonematcher/tree/3.2.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a11...3.2.0a1)
@@ -376,10 +384,6 @@
 ## [2.4.0a3](https://github.com/TigreGotico/phonematcher/tree/2.4.0a3) (2026-11-23)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/2.4.0a2...2.4.0a3)
-
-**Merged pull requests:**
-
-- docs: an unread segment is at distance 1, not the cost of a missing one [\#129](https://github.com/TigreGotico/phonematcher/pull/129) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.4.0a2](https://github.com/TigreGotico/phonematcher/tree/2.4.0a2) (2026-11-23)
 
