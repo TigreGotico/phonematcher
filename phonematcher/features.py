@@ -33,9 +33,9 @@ TONE_FEATURES: Tuple[str, ...] = tuple(_DATA["tone"]["features"])
 FEATURES: Tuple[str, ...] = tuple(_DATA["features"]) + TONE_FEATURES
 #: PanPhon's weight for each segment feature, then the weight of each tone feature.
 WEIGHTS: Tuple[float, ...] = tuple(_DATA["weights"]) + tuple(_DATA["tone"]["weights"])
-#: The divisor of a feature distance: the weight of the segment features. A tone adds to the
-#: distance of two segments without changing the distance of two segments with no tone.
-_TOTAL_WEIGHT = sum(_DATA["weights"])
+#: The divisor of a feature distance: the weight of the segment features, except [apical]. A tone
+#: adds to the distance of two segments without changing the distance of two segments with no tone.
+_TOTAL_WEIGHT = _DATA["total_weight"]
 NUM_FEATURES = len(FEATURES)
 _INDEX = {name: i for i, name in enumerate(FEATURES)}
 SOURCE: str = _DATA["source"]

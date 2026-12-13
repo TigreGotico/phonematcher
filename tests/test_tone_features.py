@@ -33,7 +33,7 @@ def phoonnx_tone_block(symbol):
 def test_the_four_tone_features_end_every_vector():
     assert FEATURES[-4:] == ("tone_is", "tone_start", "tone_mid", "tone_end")
     assert WEIGHTS[-4:] == (W_IS, W_PITCH, W_PITCH, W_PITCH)
-    assert len(vectorize_phones("p")) == len(FEATURES) == 40
+    assert len(vectorize_phones("p")) == len(FEATURES) == 41
     assert vectorize_phones("p")[-4:] == (None, None, None, None)
 
 

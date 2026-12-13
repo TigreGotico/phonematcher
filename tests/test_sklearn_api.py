@@ -39,8 +39,8 @@ def test_a_toned_vowel_carries_its_pitches_and_a_plain_segment_has_zeros():
 def test_a_row_has_one_value_per_feature_name_and_the_names_are_features():
     transformer = PhoneFeatures().fit(SEGMENTS)
     assert transformer.get_feature_names_out() == list(FEATURES)
-    assert len(FEATURES) == 40
-    assert all(len(row) == 40 for row in transformer.transform(SEGMENTS))
+    assert len(FEATURES) == 41
+    assert all(len(row) == 41 for row in transformer.transform(SEGMENTS))
 
 
 def test_fit_transform_equals_transform_and_takes_any_iterable():
@@ -53,7 +53,7 @@ def test_an_unreadable_segment_raises_when_strict_and_is_nan_otherwise():
         PhoneFeatures().transform(["a", "?"])
     rows = PhoneFeatures(strict=False).transform(["a", "?"])
     assert rows[0] == PhoneFeatures().transform(["a"])[0]
-    assert len(rows[1]) == 40 and all(math.isnan(v) for v in rows[1])
+    assert len(rows[1]) == 41 and all(math.isnan(v) for v in rows[1])
 
 
 def test_get_params_and_set_params_round_trip():

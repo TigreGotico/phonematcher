@@ -49,8 +49,10 @@ P5_NAMES = [f"pm-p5-{name.removeprefix('pm-')}" for name in NAMES]
 #: the starting costs of ``prereg-2.md``: the table, gap 1 and linear substitutions
 #: The segment features, which the variants weigh, and the tone features, which every variant
 #: weighs as the package does.
-SEGMENT_FEATURES = features.FEATURES[: -len(features.TONE_FEATURES)]
-SEGMENT_WEIGHTS = features.WEIGHTS[: -len(features.TONE_FEATURES)]
+#: [apical] is outside the divisor of the package and of every variant, and no variant weighs it.
+APICAL = features.FEATURES.index("apical")
+SEGMENT_FEATURES = features.FEATURES[:APICAL] + features.FEATURES[APICAL + 1: -len(features.TONE_FEATURES)]
+SEGMENT_WEIGHTS = features.WEIGHTS[:APICAL] + features.WEIGHTS[APICAL + 1: -len(features.TONE_FEATURES)]
 TONE_WEIGHTS = features.WEIGHTS[-len(features.TONE_FEATURES):]
 C0 = "pm-C0"
 #: the (``tone_is``, pitch) weights of the tone-weight grid; the shipped pair is ``(0.25, 0.125)``
@@ -172,7 +174,7 @@ class Variant(PhoneMatcher):
         except ValueError:
             return 1.0
         number = {True: 1, False: -1, None: 0}
-        va, vb = ([v if type(v) is float else number[v] for v in vec] for vec in (va, vb))
+        va, vb = ([v if type(v) is float else number[v] for v in vec[:APICAL] + vec[APICAL + 1:]] for vec in (va, vb))
         diff = sum(w * abs(x - y) / 2 for w, x, y in zip(self.weights + self.tone_weights, va, vb))
         return min(diff / sum(self.weights), 1.0)
 

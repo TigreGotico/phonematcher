@@ -45,8 +45,10 @@ STEPS = scales.STEPS
 #: Secondary articulations, each a feature of its own beside the primary place.
 SECONDARY = ("palatalized", "velarized", "labialized", "pharyngealized")
 ADDED = {"front": 0.25, "tap": 0.25, "trill": 0.25, "atr": 0.25,
-         **dict.fromkeys(STEPS, 0.125), **dict.fromkeys(SECONDARY, 0.125)}
-
+         **dict.fromkeys(STEPS, 0.125), **dict.fromkeys(SECONDARY, 0.125), "apical": 0.125}
+#: Features outside the divisor of a feature distance, so that adding one leaves the distance of
+#: every pair that it does not separate as it was.
+OUTSIDE_TOTAL = ("apical",)
 
 BACKNESS = {"front": "+-", "central": "--", "back": "-+"}
 #: Place of articulation, copied by a segment built "with the place of" another.
@@ -153,7 +155,7 @@ def main(out_path: Path) -> None:
         h = hayes.get(letter)
         vec.update({f: (h[HAYES_NAMES[f]] if h else "0" if f == "front" else "-")
                     for f in ("front", "tap", "trill")})
-        vec.update({"atr": "0", **dict.fromkeys(STEPS, "0"), **dict.fromkeys(SECONDARY, "-")})
+        vec.update({"atr": "0", "apical": "0", **dict.fromkeys(STEPS, "0"), **dict.fromkeys(SECONDARY, "-")})
         if letter in chart:
             vec.update({f: v for f, v in chart[letter].items() if f != "index"})
         elif h and h["syllabic"] == "+" and vec["syl"] == "+":
@@ -245,6 +247,7 @@ def main(out_path: Path) -> None:
                   f"{len(changes['segments'])} segment changes from overrides.json",
         "features": features,
         "weights": weights,
+        "total_weight": sum(w for f, w in zip(features, weights) if f not in OUTSIDE_TOTAL),
         "tone": {"features": list(TONE), "weights": list(TONE.values())},
         "phones": phones,
         "diacritics": [

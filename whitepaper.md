@@ -46,7 +46,7 @@ Wieling et al. (2011, p. 109) report that none of many segment distances improve
 
 ## 2. The feature table and its sources
 
-A segment is a vector of 40 features. Each value of the first 36 is plus, minus or zero. Zero means that the feature does not apply. The last four give the tone of a vowel, as numbers.
+A segment is a vector of 41 features. Each value of the first 37 is plus, minus or zero. Zero means that the feature does not apply. The last four give the tone of a vowel, as numbers. The 37th feature, apical, is zero except under the marks for an apical and a laminal articulation, and it stays out of the divisor of the distance.
 
 The features come from these sources:
 
@@ -54,10 +54,11 @@ The features come from these sources:
 - Three consonant features, `front`, `tap` and `trill`, come from Gorman (2022). This source is a CSV file of the feature tables in the textbook *Introductory Phonology* by Hayes. We did not read the book. Thus we cite only the CSV file.
 - Six height steps, `h1` to `h6`, place a vowel on seven height rows. The IPA chart (International Phonetic Association 2015) prints four height labels: close, close-mid, open-mid and open. It draws `ɪ ʏ ʊ`, `ə` and `æ ɐ` between them, so the table counts seven rows. A vowel is + on one step for each row it lies below close.
 - One feature, `atr`, gives the position of the tongue root. The marks `◌̘` and `◌̙` set it.
+- One feature, `apical`, tells an apical from a laminal articulation. The marks `◌̺` and `◌̻` set it, and it is zero on every other segment.
 - Four features give a secondary articulation: palatalized, labialized, velarized and pharyngealized.
 - Four tone features come from the tone block of phoonnx: `tone_is` and the pitch at the start, the middle and the end of the syllable.
 
-The total is 22 + 3 + 6 + 1 + 4 + 4 = 40.
+The total is 22 + 3 + 6 + 1 + 1 + 4 + 4 = 41.
 
 The four tone features came after the pre-registered test. The library that the test scored had 36 features, and a tone was a segment of its own (section 3). The test tables of this paper describe that library.
 
@@ -149,7 +150,7 @@ The sensitivity controls the size of the clusters. It is a share between 0 and 1
 
 We chose the default share, 0.12, on the development data. We took the share with the best mean recall@1 that also kept the lists of candidates short. The share 0.12 has a mean recall@1 of 0.8521 over the four dialect pairs, and the share 0.08 has 0.8348. The share 0.12 is the largest share of the grid. The recall@1 still rises at this share in the English and Portuguese pairs, so a better share may lie above the grid.
 
-The function `pairwise_distances` returns the matrix of distances between segments or between words, as lists. It is the input of the scikit-learn clusterers that take a precomputed distance. The class `PhoneFeatures` turns segments into rows of the 40 feature values, with plus as 1, minus as -1 and zero as 0, and a tone pitch as its number. It works in a scikit-learn pipeline. The package does not import scikit-learn and does not need it.
+The function `pairwise_distances` returns the matrix of distances between segments or between words, as lists. It is the input of the scikit-learn clusterers that take a precomputed distance. The class `PhoneFeatures` turns segments into rows of the 41 feature values, with plus as 1, minus as -1 and zero as 0, and a tone pitch as its number. It works in a scikit-learn pipeline. The package does not import scikit-learn and does not need it.
 
 A segment that phonematcher cannot read is at distance 1 from every other segment. The library emits a `UserWarning` that names the segment. With `strict=True`, the distance, alignment and search functions stop with an error. The error gives the segment. Strict mode cannot find the ASCII letters `c`, `y`, `j` and `r`, because they are also IPA letters.
 
