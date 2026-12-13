@@ -1,106 +1,59 @@
-# Phonematcher
+# phonematcher
+<!-- agent-hint
+covers: what phonematcher is, how to install it, and one distance and one search example
+source: phonematcher/__init__.py, phonematcher/features.py, phonematcher/distance.py, phonematcher/clustering.py
+generated: no
+verify: pytest --import-mode=importlib tests/test_docs.py -k README.md
+see: docs/index.md, docs/quickstart.md
+-->
 
-**Phonematcher** is a Python library for phonetic fuzzy searching and segment-to-segment distance computation. It allows you to find words that "sound like" a query by analyzing International Phonetic Alphabet (IPA) features rather than just comparing raw text.
+phonematcher measures how far apart two IPA sounds are, and finds terms that sound like a query. It works on IPA only. To get IPA from text, use a grapheme-to-IPA library such as [orthography2ipa](https://github.com/TigreGotico/orthography2ipa).
 
-By leveraging **Distinctive Feature Theory**, the library can calculate the articulatory distance between sounds (e.g., recognizing that 'p' and 'b' are more similar than 'p' and 'k') and cluster them to improve search recall.
+Every distance comes from distinctive features. The feature table starts from PanPhon (Mortensen et al. 2016), takes the vowels from the IPA chart, and lists every other change with its source.
 
----
-
-## 🚀 Features
-
-* **Distinctive Feature Matrix:** Maps IPA phones to 21 articulatory features (nasality, voicing, place of articulation, etc.).
-* **Weighted Phonetic Distance:** Calculates similarity based on linguistic importance (e.g., major class features like "syllabic" carry more weight than "strident").
-* **UPGMA Clustering:** Automatically groups similar sounds into clusters based on a configurable sensitivity threshold.
-* **Fuzzy Phonetic Index:** Uses a "Phonex" algorithm to generate phonetic variants (including deletions) for high-recall indexing.
-* **Hybrid Scoring:** Combines phonetic candidate retrieval with Levenshtein edit-distance ranking.
-
----
-
-## 📦 Installation
-
-Ensure you have the required dependencies:
-
-```bash
-pip install rapidfuzz
+## Install
 
 ```
+uv pip install phonematcher
+```
 
----
+The library has no runtime dependencies.
 
-## 🛠 Usage
-
-### 1. Phonetic Distance
-
-You can compare two IPA symbols to see how linguistically similar they are.
+## Distance between sounds
 
 ```python
-from phonematcher.distance import phonetic_distance
+from phonematcher import feature_distance, ipa_distance, segments
 
-# Comparing voiced vs voiceless bilabial stops (very similar)
-print(phonetic_distance('b', 'p'))  # ~0.043
-
-# Comparing bilabial vs velar stops (less similar)
-print(phonetic_distance('p', 'k'))  # ~0.348
-
-# Vowel vs Consonant mismatch (maximal distance)
-print(phonetic_distance('a', 'k'))  # 1.0
-
+feature_distance("ʁ", "χ")       # 0.013: uvular fricatives that differ only in voice
+segments("ˈt͡ʃɐ̃w̃")              # ['t͡ʃ', 'ɐ̃', 'w̃']
+ipa_distance("ˈpojʃ", "ˈpojs")   # 0.199: one near substitution
 ```
 
-### 2. Phonetic Fuzzy Search
+[Quickstart](docs/quickstart.md) adds the search by sound. A segment that phonematcher cannot read is at distance 1 from every other segment, with one warning ([Design choices and limits](docs/design.md#an-unread-segment-is-at-distance-1)).
 
-The `PhoneticFuzzySearch` class indexes terms based on their phonetic clusters.
+## How it compares
 
-```python
-from phonematcher.clustering import PhoneticFuzzySearch, EN_MAPPING
+<!-- benchmark-table:start -->
+Test split, run once under [`benchmarks/prereg-2.md`](https://github.com/TigreGotico/phonematcher/blob/dev/benchmarks/prereg-2.md). Each cell is the estimate with its 95% interval. The best value in each column is in bold. A dash means that the system does not run the task. SCA ran retrieval on a sample of 500 queries per pair and ALINE on the first 100 of those, so these two retrieval cells are not on the same queries as the other rows. The shipped library is the P5 candidate. Its test numbers describe the tested library at commit `f092f20`, with 36 features and a tone as a segment of its own, and no test has scored the released tone model. [docs/benchmarks.md](docs/benchmarks.md) holds every result.
 
-# Initialize with a Grapheme-to-Phoneme mapping
-ffs = PhoneticFuzzySearch(EN_MAPPING, cluster_sensitivity=0.5)
+| System | Cognates, mean AP | Alignment, PAS on common pairs | Retrieval, mean recall@1 |
+|---|---|---|---|
+| plain edit distance | 0.8234 [0.8108, 0.8363] | 0.6154 [0.5487, 0.6872] | 0.6861 [0.6763, 0.6956] |
+| PanPhon, weighted | 0.6361 [0.6151, 0.6565] | — | 0.7765 [0.7675, 0.7856] |
+| PanPhon, Hamming | 0.6462 [0.6242, 0.6663] | — | 0.7623 [0.7531, 0.7719] |
+| ALINE | 0.6130 [0.5903, 0.6359] | 0.8923 [0.8513, 0.9333] | 0.4150 [0.3742, 0.4550] |
+| CLTS sound vectors | 0.7399 [0.7224, 0.7561] | — | 0.7929 [0.7844, 0.8017] |
+| SCA | **0.8835 [0.8718, 0.8949]** | **0.8974 [0.8564, 0.9385]** | 0.7925 [0.7773, 0.8086] |
+| phonematcher, starting weights (C0) | 0.7326 [0.7140, 0.7500] | 0.7949 [0.7436, 0.8513] | 0.8082 [0.7999, 0.8168] |
+| phonematcher, shipped library (P5) | 0.8035 [0.7874, 0.8186] | 0.8513 [0.8051, 0.8974] | **0.8777 [0.8706, 0.8851]** |
+<!-- benchmark-table:end -->
 
-# Add terms to your index (id, term)
-ffs.add_term('hello world', 0)
-ffs.add_term('greetings', 1)
-ffs.add_term('friendship', 2)
+## Documentation
 
-# Search with typos or phonetic variations
-results = ffs.search('helo wrld')
-for match in results:
-    print(f"ID: {match.id}, Term: {match.term}, Score: {match.score}")
+[docs/index.md](docs/index.md) lists every page in reading order: [quickstart](docs/quickstart.md), [feature table](docs/features.md), [API](docs/api.md), [design choices](docs/design.md). The [whitepaper](whitepaper.md) gives the method and the evidence as one paper.
 
-```
+## Licence
 
----
+MIT. The feature table derives from PanPhon (MIT) and from Hayes (2009) through the CSV conversion by Kyle Gorman (Apache-2.0).
 
-## 🧬 How it Works
-
-### Feature Vectorization
-
-Every phone is resolved into a vector of boolean or null values. For example, the phone `c` (voiceless palatal stop) is represented by features like:
-
-* **Consonantal:** `True`
-* **Voice:** `False`
-* **High:** `True`
-* **Back:** `False`
-
-### The Search Pipeline
-
-1. **Phoneticization:** The library expands a word into all possible IPA sequences based on your mapping.
-2. **Clustering:** Phones are grouped into numeric IDs (e.g., `s`, `z`, and `ʃ` might all fall into Cluster 5).
-3. **Variant Generation:** To handle misspellings, the indexer generates "deletes"—versions of the phonetic sequence with one or two sounds removed.
-4. **Retrieval:** The query is converted to clusters and matched against the index.
-5. **Ranking:** The resulting candidates are ranked using the Levenshtein distance of the original orthographic strings.
-
----
-
-## ⚙️ Configuration
-
-You can tune the `cluster_sensitivity` (default `0.5`):
-
-* **Lower values:** Create more specific clusters (fewer matches, higher precision).
-* **Higher values:** Create broader clusters (more matches, higher recall).
-
----
-
-## 📜 License
-
-This project is adapted from `pyphone` and `fast_fuzzy_search` by [lingz](https://github.com/lingz) and is released under the **MIT License**.
+To cite phonematcher, use [CITATION.cff](CITATION.cff).
