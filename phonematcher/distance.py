@@ -8,6 +8,7 @@ from phonematcher.features import POST_DIACRITICS, PRE_DIACRITICS, SPELLINGS, TI
 from phonematcher.tone import DIACRITIC_TONES, LEVELS, NUMERALS, PHRASE_MARKS, is_tone, tone_distance
 
 #: Stress, syllable and boundary marks: they carry no segment of their own.
+STRESS_MARKS = frozenset("ˈˌ")
 SUPRASEGMENTALS = frozenset("ˈˌ.‿|‖") | PHRASE_MARKS
 
 #: Cost of one deletion or insertion.
@@ -16,7 +17,7 @@ GAP_COST = 0.5
 NON_SYLLABIC = "\u032f"
 
 
-def segments(ipa: str) -> List[str]:
+def segments(ipa: str, keep_stress: bool = False) -> List[str]:
     """Split *ipa* into segments.
 
     A segment is a base symbol with the diacritics and modifier letters that follow it. A tie bar
@@ -36,8 +37,13 @@ def segments(ipa: str) -> List[str]:
     ``t``, ``a˧˧``, ``m``. A tone with no such segment stays a segment of tone letters, as in ``˥˩``
     and ``ɡ˩a``. A length mark or a combining mark written after a tone belongs to the vowel right before
     the tone, so ``a˥ː`` gives ``aː˥`` and ``a˥̃`` gives ``ã˥``.
+
+    With *keep_stress*, ``ˈ`` and ``ˌ`` are items, in the place where they are written, before the
+    syllable they mark. ``.`` is always read as the IPA syllable boundary and dropped, so a caller
+    that needs clause punctuation takes it from the text before the IPA.
     """
-    return [unicodedata.normalize("NFC", s) for s in _segments(unicodedata.normalize("NFD", ipa).translate(SPELLINGS))[0]]
+    nfd = unicodedata.normalize("NFD", ipa).translate(SPELLINGS)
+    return [unicodedata.normalize("NFC", s) for s in _segments(nfd, keep_stress)[0]]
 
 
 def segment_spans(text: str) -> List[Tuple[int, int]]:
@@ -79,7 +85,7 @@ def _characters(ipa: str) -> List[Tuple[str, int]]:
     return [(t, i) for d, i in chars for t in d.translate(SPELLINGS)]
 
 
-def _segments(nfd: str) -> Tuple[List[str], List[List[int]]]:
+def _segments(nfd: str, keep_stress: bool = False) -> Tuple[List[str], List[List[int]]]:
     """The segments of the NFD string *nfd*, and the positions in *nfd* of the characters of each."""
     out: List[str] = []
     at: List[List[int]] = []
@@ -112,6 +118,13 @@ def _segments(nfd: str) -> Tuple[List[str], List[List[int]]]:
 
     for i, raw in enumerate(nfd):
         ch = NUMERALS.get(raw, raw)
+        if keep_stress and ch in STRESS_MARKS:
+            release_tone()
+            release_pending()
+            out.append(ch)
+            at.append([i])
+            join_next = False
+            continue
         if ch in SUPRASEGMENTALS or unicodedata.category(ch) == "Cf":
             continue
         if ch in DIACRITIC_TONES:
