@@ -45,8 +45,10 @@ STEPS = scales.STEPS
 #: Secondary articulations, each a feature of its own beside the primary place.
 SECONDARY = ("palatalized", "velarized", "labialized", "pharyngealized")
 ADDED = {"front": 0.25, "tap": 0.25, "trill": 0.25, "atr": 0.25,
-         **dict.fromkeys(STEPS, 0.125), **dict.fromkeys(SECONDARY, 0.125)}
-
+         **dict.fromkeys(STEPS, 0.125), **dict.fromkeys(SECONDARY, 0.125), "apical": 0.125}
+#: Features that follow the tone features in every vector, so that no earlier feature changes its
+#: index. They stay out of the divisor of a feature distance.
+TRAILING = ("apical",)
 
 BACKNESS = {"front": "+-", "central": "--", "back": "-+"}
 #: Place of articulation, copied by a segment built "with the place of" another.
@@ -153,7 +155,7 @@ def main(out_path: Path) -> None:
         h = hayes.get(letter)
         vec.update({f: (h[HAYES_NAMES[f]] if h else "0" if f == "front" else "-")
                     for f in ("front", "tap", "trill")})
-        vec.update({"atr": "0", **dict.fromkeys(STEPS, "0"), **dict.fromkeys(SECONDARY, "-")})
+        vec.update({"atr": "0", "apical": "0", **dict.fromkeys(STEPS, "0"), **dict.fromkeys(SECONDARY, "-")})
         if letter in chart:
             vec.update({f: v for f, v in chart[letter].items() if f != "index"})
         elif h and h["syllabic"] == "+" and vec["syl"] == "+":
@@ -236,15 +238,17 @@ def main(out_path: Path) -> None:
     both = sorted(s for s, v in phones.items() if v["hi"] == "+" and v["lo"] == "+")
     if both:
         raise SystemExit(f"[+high, +low] in {len(both)} segments: {both}")
-    phones = {seg: "".join(vec[f] for f in features) for seg, vec in phones.items()}
+    order = [f for f in features if f not in TRAILING] + list(TRAILING)
+    phones = {seg: "".join(vec[f] for f in order) for seg, vec in phones.items()}
     out = {
         "source": f"PanPhon {importlib.metadata.version('panphon')} (Mortensen et al. 2016, MIT); "
                   "[front], [tap] and [trill] from the Hayes (2009) tables as converted to CSV by Gorman; vowel "
                   "letters from the IPA chart; "
                   f"{len(overrides)} value, {len(changes['diacritics'])} diacritic and "
                   f"{len(changes['segments'])} segment changes from overrides.json",
-        "features": features,
-        "weights": weights,
+        "features": [f for f in features if f not in TRAILING],
+        "weights": [w for f, w in zip(features, weights) if f not in TRAILING],
+        "trailing": {"features": list(TRAILING), "weights": [w for f, w in zip(features, weights) if f in TRAILING]},
         "tone": {"features": list(TONE), "weights": list(TONE.values())},
         "phones": phones,
         "diacritics": [

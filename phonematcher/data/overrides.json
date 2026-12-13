@@ -587,6 +587,36 @@
       },
       "source": "The Unicode Standard 18.0 code chart U0250 (IPA Extensions), PDF p. 5, under 'Sinological extension': '027F \u027f ... apical dental vowel ... IPA spelling - 007A z 0329', the mark on a fricative; International Phonetic Association, The IPA Chart (footer 'IPA Chart revised to 2015/2005'): the diacritic is named 'Syllabic'",
       "reason": "PanPhon applies the mark to a continuant only if it has no delayed release, so [\u026e\u0329] could not be read. The Unicode chart spells a syllabic fricative with the mark, so it applies to any fricative. Syllabic vowels and stops stay refused."
+    },
+    {
+      "marker": "̺",
+      "name": "Apical",
+      "vowels_only": false,
+      "conditions": [
+        {
+          "cor": "+"
+        }
+      ],
+      "content": {
+        "apical": "+"
+      },
+      "source": "International Phonetic Association, The IPA Chart, IPA_Kiel.pdf at internationalphoneticassociation.org (footer 'IPA Chart revised to 2015/2005'), PDF p. 1: the diacritic is named 'Apical'; The Unicode Standard NamesList.txt (www.unicode.org/Public/UCD/latest/ucd/NamesList.txt, the data of the code chart U0300): '033A COMBINING INVERTED BRIDGE BELOW * IPA: apical'",
+      "reason": "The mark names a constriction made with the tongue tip. PanPhon gives it [-distributed], which a bare alveolar already has, so the mark changed nothing. [apical] + separates it from the unmarked letter; [distributed] stays as PanPhon has it."
+    },
+    {
+      "marker": "̻",
+      "name": "Laminal",
+      "vowels_only": false,
+      "conditions": [
+        {
+          "cor": "+"
+        }
+      ],
+      "content": {
+        "apical": "-"
+      },
+      "source": "International Phonetic Association, The IPA Chart, IPA_Kiel.pdf at internationalphoneticassociation.org (footer 'IPA Chart revised to 2015/2005'), PDF p. 1: the diacritic is named 'Laminal'; The Unicode Standard NamesList.txt (www.unicode.org/Public/UCD/latest/ucd/NamesList.txt, the data of the code chart U0300): '033B COMBINING SQUARE BELOW * IPA: laminal'",
+      "reason": "The mark names a constriction made with the tongue blade. [apical] - separates it from the unmarked letter, whose [apical] is 0, and from the apical mark; [distributed] stays as PanPhon has it."
     }
   ],
   "segments": [

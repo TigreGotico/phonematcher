@@ -49,9 +49,11 @@ P5_NAMES = [f"pm-p5-{name.removeprefix('pm-')}" for name in NAMES]
 #: the starting costs of ``prereg-2.md``: the table, gap 1 and linear substitutions
 #: The segment features, which the variants weigh, and the tone features, which every variant
 #: weighs as the package does.
-SEGMENT_FEATURES = features.FEATURES[: -len(features.TONE_FEATURES)]
-SEGMENT_WEIGHTS = features.WEIGHTS[: -len(features.TONE_FEATURES)]
-TONE_WEIGHTS = features.WEIGHTS[-len(features.TONE_FEATURES):]
+#: The features after the tone features are no variant's: ``zip`` stops at the tone weights.
+FIRST_TONE = features.FEATURES.index(features.TONE_FEATURES[0])
+SEGMENT_FEATURES = features.FEATURES[:FIRST_TONE]
+SEGMENT_WEIGHTS = features.WEIGHTS[:FIRST_TONE]
+TONE_WEIGHTS = features.WEIGHTS[FIRST_TONE:FIRST_TONE + len(features.TONE_FEATURES)]
 C0 = "pm-C0"
 #: the (``tone_is``, pitch) weights of the tone-weight grid; the shipped pair is ``(0.25, 0.125)``
 TONE_GRID = [(0, 0), (0.25, 0.0625), (0.25, 0.125), (0.5, 0.125), (0.25, 0.25), (0.5, 0.5), (1, 1)]

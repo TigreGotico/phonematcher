@@ -58,15 +58,15 @@ segments("ni˨˩˦꜔꜒")  # ['n', 'i˨˩˦', '˧˥']
 
 ## 2. Read the tone features
 
-The last four features of a vector are the tone. `tone_is` is `True` on a toned vowel. The three pitches are the start, the middle and the end of the syllable, each Chao level as (level − 3) / 2:
+The four features at indices 36 to 39 are the tone. `tone_is` is `True` on a toned vowel. The three pitches are the start, the middle and the end of the syllable, each Chao level as (level − 3) / 2:
 
 ```python
 from phonematcher import FEATURES, vectorize_phones
 
-FEATURES[-4:]                    # ('tone_is', 'tone_start', 'tone_mid', 'tone_end')
-vectorize_phones("a˧˥")[-4:]     # (True, 0.0, 0.5, 1.0)
-vectorize_phones("a˨˩˦")[-4:]    # (True, -0.5, -1.0, 0.5)
-vectorize_phones("a")[-4:]       # (None, None, None, None)
+FEATURES[36:40]                    # ('tone_is', 'tone_start', 'tone_mid', 'tone_end')
+vectorize_phones("a˧˥")[36:40]     # (True, 0.0, 0.5, 1.0)
+vectorize_phones("a˨˩˦")[36:40]    # (True, -0.5, -1.0, 0.5)
+vectorize_phones("a")[36:40]       # (None, None, None, None)
 ```
 
 ## 3. Compare two toned vowels

@@ -43,7 +43,7 @@ A stable name changes only in a major release. A name that goes away first passe
 Version 3 reads a tone as four features of the vowel that carries it, and not as a segment of its own. Three outputs differ from 2.x.
 
 1. `segments` puts a tone on its vowel. `segments("ma˥")` gives `['m', 'a˥']`, where 2.x gave `['m', 'a', '˥']`. A tone after a coda goes to the vowel before the coda: `segments("tam˧˧")` gives `['t', 'a˧˧', 'm']`. A tone with no vowel or syllabic consonant before it in its word stays a segment of its own, as in 2.x. Code that looked for tone segments with `is_tone` finds only those. To get the phone and the tone of a segment apart, use `phonematcher.features.phone_and_tone("a˥")`, which gives `('a', '˥')`.
-2. `vectorize_phones` returns 40 values, not 36. The last four are `tone_is`, `tone_start`, `tone_mid` and `tone_end`. A segment with no tone has `None` in all four, and a toned vowel has `True` and three pitches from −1 to 1. `FEATURES` and `WEIGHTS` have the four names and weights at their end. Code that zips a vector with `FEATURES` keeps working. Code that takes the first 36 values gets the 2.x vector.
+2. `vectorize_phones` returns 41 values, not 36. The four tone features are at indices 36 to 39 and `apical` is at index 40. The four tone features are `tone_is`, `tone_start`, `tone_mid` and `tone_end`. A segment with no tone has `None` in all four, and a toned vowel has `True` and three pitches from −1 to 1. `FEATURES` and `WEIGHTS` have the four names and weights after the 36 segment features. Code that zips a vector with `FEATURES` keeps working. Code that takes the first 36 values gets the 2.x vector, which no value of 3.x changes.
 3. A word distance with tones differs from 2.x. Two toned vowels are compared by their features, so `ipa_distance("ma˥", "ma˩")` is a feature distance and not a tone distance. A missing tone is not a deletion. A word distance with no tone mark in either word is the same as in 2.x.
 
 `tone_levels` and `tone_distance` do not change. `tone_distance` compares two tones that have no vowel, such as two token ids of a TTS voice.
@@ -66,7 +66,7 @@ The sections below describe the stable names first, then the internal names that
 - `phonetic_distance(a, b) -> float`: a deprecated alias of `feature_distance`. It returns the same value and raises a `DeprecationWarning` that names the version where it goes away, the next major version.
 - `vectorize_phones(segment) -> tuple`: the feature vector of one segment, in the order of `FEATURES`. A vowel or a syllabic consonant may carry a tone, in tone letters (`a˥˩`), superscript tone numerals or a tone diacritic (`â`), and the tone sets the last four values. Raises `ValueError` for a segment it cannot read, and for a tone on any other segment.
 - `is_vowel_phone(segment) -> bool`: true when the segment reads and its `syl` feature is `+`: a vowel, a syllabic consonant such as `m̩`, or a rhotic vowel such as `ɚ`. It is false for a glide, a consonant, and a segment that cannot be read (it does not raise).
-- `FEATURES`, `WEIGHTS`: the feature names and their weights, as tuples: 36 segment features, then the four tone features. Treat them as read-only.
+- `FEATURES`, `WEIGHTS`: the feature names and their weights, as tuples: 36 segment features, the four tone features, then `apical`. Treat them as read-only.
 - `PhoneFeatures(strict=True)`: a scikit-learn transformer. `transform(segments)` returns one list of floats per segment, in the order of `FEATURES`: + is 1.0, − is -1.0, 0 is 0.0, and a tone pitch is its number. `strict=True` raises `ValueError` for a segment that cannot be read, and `strict=False` gives a row of NaN. It has `fit`, `fit_transform`, `get_feature_names_out`, `get_params` and `set_params`, and it needs no scikit-learn. See [Use with scikit-learn](scikit-learn.md) for what it works with and what it does not support.
 
 ## `phonematcher.distance`
@@ -113,7 +113,7 @@ A search result: the term's id, its readings as a tuple, and its score.
 
 These names can change in any release.
 
-- `phonematcher.features.NUM_FEATURES`: the feature count, 40.
+- `phonematcher.features.NUM_FEATURES`: the feature count, 41.
 - `phonematcher.features.TONE_FEATURES`: the names of the four tone features.
 - `phonematcher.features.phone_and_tone(segment) -> tuple[str, str]`: the phone of a segment, in NFD, and its tone as tone letters: `phone_and_tone("â")` gives `('a', '˥˩')`. A segment with no tone gives an empty tone.
 - `phonematcher.distance.carry_tones(segs) -> list[str]`: a segment list with each tone on its vowel, as `segments` does: `carry_tones(["m", "a", "˥"])` gives `['m', 'a˥']`. It is for a tokenizer that holds tones apart.
