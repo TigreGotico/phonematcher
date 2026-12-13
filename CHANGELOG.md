@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0a1](https://github.com/TigreGotico/phonematcher/tree/3.2.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a11...3.2.0a1)
+
+**Merged pull requests:**
+
+- feat: segments\(keep\_stress=True\) returns stress marks as items [\#245](https://github.com/TigreGotico/phonematcher/pull/245) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.6a11](https://github.com/TigreGotico/phonematcher/tree/3.1.6a11) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/phonematcher/compare/3.1.6a10...3.1.6a11)
